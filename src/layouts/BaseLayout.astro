@@ -1,0 +1,49 @@
+---
+const {
+  title = 'LMSC — Portfolio',
+  description = 'Docente y desarrollador. Proyectos reales, cursos y servicios.',
+  image = '/og-default.jpg'
+} = Astro.props;
+const status = Astro.url.searchParams.get('contact');
+let msg = null;
+
+if (status === 'ok') {
+  msg = '¡Mensaje enviado! Te responderé lo antes posible.';
+} else if (status === 'incompleto') {
+  msg = 'Faltan campos en el formulario. Revísalo e inténtalo de nuevo.';
+} else if (status === 'error') {
+  msg = 'Hubo un problema al enviar tu mensaje. Vuelve a intentarlo en unos minutos.';
+}
+import '@/styles/globals.css';
+---
+<html lang='es'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:image' content={image} />
+    <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
+    <meta name='twitter:image' content={image} />
+  </head>
+  <body>
+        {msg && (
+      <div class="w-full bg-green-50 text-green-900 border border-green-200 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex items-start gap-3">
+          <strong class="mt-0.5">Contacto</strong>
+          <span class="flex-1">{msg}</span>
+          <a href="/" class="opacity-70 hover:opacity-100">✕</a>
+        </div>
+      </div>
+    )}
+    <slot name='nav' />
+    <main class='container py-10 md:py-16'>
+      <slot />
+    </main>
+    <slot name='footer' />
+  </body>
+</html>

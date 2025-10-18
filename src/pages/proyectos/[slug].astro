@@ -1,0 +1,53 @@
+---
+import Base from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import { getEntryBySlug, type CollectionEntry } from 'astro:content';
+
+type Proyecto = CollectionEntry<'proyectos'>;
+
+const slug = String(Astro.params.slug);
+const entry = (await getEntryBySlug('proyectos', slug)) as Proyecto | null;
+if (!entry) {
+  return Astro.redirect('/proyectos');
+}
+
+const { Content } = await entry.render();
+
+// ✅ Forzamos tipado a string[] en el frontmatter (no en el template)
+const tech: string[] = Array.isArray(entry.data.tech) ? entry.data.tech.map(String) : [];
+---
+
+<Base title={`${entry.data.title} — Proyecto`} description={entry.data.excerpt}>
+  <Fragment slot="nav"><Navbar /></Fragment>
+
+  <article class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+    <header class="space-y-3">
+      <h1 class="text-3xl md:text-4xl font-bold">{entry.data.title}</h1>
+      <p class="text-gray-600">{entry.data.excerpt}</p>
+
+      <div class="flex flex-wrap gap-2">
+        {tech.map((t) => (
+          <span class="text-[11px] px-2 py-1 rounded-full bg-gray-100">{t}</span>
+        ))}
+        <span class={
+          "text-[11px] px-2 py-1 rounded-full " +
+          (entry.data.status === 'online' ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600")
+        }>
+          {entry.data.status}
+        </span>
+      </div>
+
+      <div class="flex gap-2">
+        {entry.data.demo && <a href={entry.data.demo} class="px-3 py-1.5 text-sm rounded-lg bg-indigo-600 text-white">Abrir demo</a>}
+        {entry.data.repo && <a href={entry.data.repo} class="px-3 py-1.5 text-sm rounded-lg border">Ver código</a>}
+      </div>
+    </header>
+
+    <div class="prose max-w-none">
+      <Content />
+    </div>
+  </article>
+
+  <Fragment slot="footer"><Footer /></Fragment>
+</Base>

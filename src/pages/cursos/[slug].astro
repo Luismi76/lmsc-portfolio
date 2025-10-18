@@ -1,0 +1,20 @@
+---
+export const prerender = false;
+import Base from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import { getEntryBySlug } from 'astro:content';
+
+const { slug } = Astro.params;
+const entry = await getEntryBySlug('cursos', slug!);
+if (!entry) throw new Error('Curso no encontrado');
+---
+<Base title={entry.data.title + ' — Curso'}>
+  <Fragment slot='nav'><Navbar /></Fragment>
+  <h1 class='h1 mb-4'>{entry.data.title}</h1>
+  <p class='muted mb-6'>{entry.data.resumen}</p>
+  <div class='prose prose-invert max-w-none'>
+    <entry.render />
+  </div>
+  <Fragment slot='footer'><Footer /></Fragment>
+</Base>
