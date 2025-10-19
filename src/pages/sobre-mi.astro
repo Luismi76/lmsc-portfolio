@@ -1,0 +1,168 @@
+---
+import Base from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<Base title="Sobre mí — LMSC" description="Conoce más sobre mi trayectoria profesional como docente y desarrollador de sistemas informáticos">
+  <Fragment slot="nav"><Navbar /></Fragment>
+
+  <div class="max-w-4xl mx-auto">
+    <!-- Hero Section -->
+    <section class="text-center space-y-6 py-8">
+      <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-pri to-acc flex items-center justify-center text-6xl">
+        👨‍💻
+      </div>
+      <h1 class="h1">Sobre mí</h1>
+      <p class="text-xl muted max-w-2xl mx-auto">
+        Docente apasionado y desarrollador con experiencia en crear soluciones tecnológicas que resuelven problemas reales.
+      </p>
+    </section>
+
+    <!-- Bio Section -->
+    <section class="card p-8 my-10 space-y-6">
+      <h2 class="h2">Mi historia</h2>
+      <div class="space-y-4 text-white/80 leading-relaxed">
+        <p>
+          Soy Luis Miguel Santana, un profesional apasionado por la tecnología y la educación. 
+          Mi carrera combina dos mundos que me fascinan: el desarrollo de software y la enseñanza.
+        </p>
+        <p>
+          Como <strong class="text-white">desarrollador de sistemas informáticos</strong>, me especializo 
+          en crear aplicaciones web modernas, eficientes y escalables. Trabajo con tecnologías como 
+          Astro, React, TypeScript, Node.js y bases de datos tanto SQL como NoSQL.
+        </p>
+        <p>
+          Como <strong class="text-white">docente</strong>, disfruto compartiendo mi conocimiento y 
+          experiencia con estudiantes y profesionales. Creo que la mejor forma de aprender es haciendo, 
+          por eso mis cursos están llenos de proyectos prácticos y casos reales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section class="my-10 space-y-6">
+      <h2 class="h2">Áreas de especialización</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Desarrollo Web -->
+        <div class="card p-6 space-y-3">
+          <div class="text-3xl">💻</div>
+          <h3 class="text-xl font-semibold">Desarrollo Web</h3>
+          <p class="text-sm muted">
+            Aplicaciones web modernas con React, Astro, Next.js y TypeScript. 
+            Enfoque en rendimiento, SEO y experiencia de usuario.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">JavaScript</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">TypeScript</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">React</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Astro</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="card p-6 space-y-3">
+          <div class="text-3xl">⚙️</div>
+          <h3 class="text-xl font-semibold">Backend & APIs</h3>
+          <p class="text-sm muted">
+            Desarrollo de APIs RESTful y GraphQL, bases de datos, autenticación 
+            y arquitecturas escalables.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Node.js</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">PostgreSQL</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">MongoDB</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Express</span>
+          </div>
+        </div>
+
+        <!-- Docencia -->
+        <div class="card p-6 space-y-3">
+          <div class="text-3xl">👨‍🏫</div>
+          <h3 class="text-xl font-semibold">Docencia & Formación</h3>
+          <p class="text-sm muted">
+            Creación de cursos técnicos, tutoriales y materiales didácticos. 
+            Metodología práctica enfocada en proyectos reales.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Cursos online</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Tutorías</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Mentoring</span>
+          </div>
+        </div>
+
+        <!-- DevOps -->
+        <div class="card p-6 space-y-3">
+          <div class="text-3xl">🚀</div>
+          <h3 class="text-xl font-semibold">DevOps & Cloud</h3>
+          <p class="text-sm muted">
+            Despliegue y gestión de aplicaciones en la nube. CI/CD, 
+            contenedores y automatización de procesos.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Vercel</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">Docker</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">GitHub Actions</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/5">AWS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="my-10 space-y-6">
+      <h2 class="h2">Experiencia</h2>
+      
+      <div class="space-y-6">
+        <div class="card p-6 border-l-4 border-pri">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-semibold">Docente de Desarrollo Web</h3>
+            <span class="text-sm text-white/60">2020 - Presente</span>
+          </div>
+          <p class="text-sm muted">
+            Impartición de cursos de desarrollo web full-stack. Creación de contenido 
+            didáctico y proyectos prácticos para estudiantes.
+          </p>
+        </div>
+
+        <div class="card p-6 border-l-4 border-acc">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-semibold">Desarrollador Full-Stack Freelance</h3>
+            <span class="text-sm text-white/60">2018 - Presente</span>
+          </div>
+          <p class="text-sm muted">
+            Desarrollo de aplicaciones web personalizadas para clientes. Desde landing pages 
+            hasta sistemas de gestión complejos.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-semibold">Consultor Técnico</h3>
+            <span class="text-sm text-white/60">2016 - 2020</span>
+          </div>
+          <p class="text-sm muted">
+            Asesoramiento técnico a empresas en transformación digital. 
+            Análisis de requisitos y arquitectura de soluciones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="card p-8 text-center space-y-6 bg-gradient-to-br from-pri/10 to-acc/10 border-pri/20">
+      <h2 class="h2">¿Trabajamos juntos?</h2>
+      <p class="muted max-w-xl mx-auto">
+        Si tienes un proyecto en mente o necesitas formación técnica, 
+        estaré encantado de ayudarte a hacerlo realidad.
+      </p>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <a href="/contacto" class="btn-pri">Contáctame</a>
+        <a href="/proyectos" class="btn-ghost">Ver proyectos</a>
+      </div>
+    </section>
+  </div>
+
+  <Fragment slot="footer"><Footer /></Fragment>
+</Base>

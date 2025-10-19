@@ -2,16 +2,30 @@
 import Base from '@/layouts/BaseLayout.astro';
 import Navbar from '@/components/Navbar.astro';
 import Footer from '@/components/Footer.astro';
-import { getEntryBySlug, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 type Proyecto = CollectionEntry<'proyectos'>;
 
-const slug = String(Astro.params.slug);
-const entry = (await getEntryBySlug('proyectos', slug)) as Proyecto | null;
-if (!entry) {
-  return Astro.redirect('/proyectos');
+// ✅ Prerenderizar como página estática
+export const prerender = true;
+
+// ✅ Esta función es obligatoria para rutas dinámicas en build estático
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos');
+  
+  return proyectos.map((entry: Proyecto) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
 }
 
+// Tipado de props
+interface Props {
+  entry: Proyecto;
+}
+
+// Obtenemos el proyecto desde props (pasado por getStaticPaths)
+const { entry } = Astro.props as Props;
 const { Content } = await entry.render();
 
 // ✅ Forzamos tipado a string[] en el frontmatter (no en el template)
