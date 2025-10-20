@@ -9,18 +9,37 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     tailwind({ applyBaseStyles: true }),
-    sitemap()
+    sitemap(),
   ],
+
   vite: {
     resolve: {
       alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url))
-      }
-    }
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+    // 🔧 Reescritura solo para /admin (no afecta al resto)
+    plugins: [
+      {
+        name: 'rewrite-admin-index',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url === '/admin' || req.url === '/admin/') {
+              req.url = '/admin/index.html';
+            }
+            next();
+          });
+        },
+      },
+    ],
   },
 
-  // 👇 Añade este bloque
+  // ⚙️ Mantén las rutas como estaban
+  trailingSlash: 'ignore',
+
+  // 🛡️ Desactiva la comprobación CSRF de Astro v5 (necesario para formularios locales)
   security: {
-    checkOrigin: false, // Desactiva la verificación CSRF de Astro v5
+    checkOrigin: false,
   },
 });
+

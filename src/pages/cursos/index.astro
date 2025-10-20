@@ -7,18 +7,32 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 type Curso = CollectionEntry<'cursos'>;
 const cursos: Curso[] = await getCollection('cursos');
 ---
-<Base title='Cursos — LMSC'>
-  <Fragment slot='nav'><Navbar /></Fragment>
-  <h1 class='h1 mb-6'>Cursos</h1>
-  <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
-    {cursos.map((c: Curso) => (
-      <li class='card p-6'>
-        <h3 class='text-xl font-semibold'>
-          <a href={'/cursos/' + String(c.slug)}>{c.data.title}</a>
-        </h3>
-        <p class='muted'>{c.data.resumen}</p>
-      </li>
-    ))}
-  </ul>
-  <Fragment slot='footer'><Footer /></Fragment>
+<Base title="Cursos — LMSC">
+  <Fragment slot="nav"><Navbar /></Fragment>
+
+  <section class="container py-10">
+    <h1 class="h1 mb-6">Cursos</h1>
+
+    <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {cursos.map((c: Curso) => (
+        <li class="card p-6 flex flex-col gap-3 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-semibold">
+            <a href={'/cursos/' + String(c.slug)} class="hover:underline">
+              {c.data.title}
+            </a>
+          </h3>
+
+          <p class="muted">{c.data.resumen}</p>
+
+          <div class="pt-2">
+            <a href={'/cursos/' + String(c.slug)} class="btn-ghost text-sm">
+              Ver curso →
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Fragment slot="footer"><Footer /></Fragment>
 </Base>

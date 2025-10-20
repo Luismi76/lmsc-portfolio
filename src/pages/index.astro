@@ -1,30 +1,502 @@
 ---
-import Base from '@/layouts/BaseLayout.astro';
-import Navbar from '@/components/Navbar.astro';
-import Footer from '@/components/Footer.astro';
+import Base from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import miAvatar from "../assets/foto.png"; // Si la pones en src/assets/
 
 export const prerender = false;
----
-<Base>
-  <Fragment slot='nav'><Navbar /></Fragment>
 
-  <section class='py-10 md:py-20'>
-    <div class='container grid md:grid-cols-2 gap-8 items-center'>
-      <div class='space-y-6'>
-        <h1 class='h1'>Docente y desarrollador de sistemas informáticos</h1>
-        <p class='muted'>Creo soluciones reales, enseño tecnología y automatizo procesos. Proyectos en producción, materiales docentes y servicios freelance.</p>
-        <div class='flex gap-3'>
-          <a class='btn-pri' href='/proyectos'>Ver proyectos</a>
-          <a class='btn-ghost' href='/contacto'>Contrátame</a>
+type Proyecto = CollectionEntry<"proyectos">;
+
+// Obtener proyectos destacados (los 3 primeros online)
+const todosProyectos = await getCollection("proyectos");
+const proyectosDestacados = todosProyectos
+  .filter((p: Proyecto) => p.data.status === "online")
+  .slice(0, 3);
+---
+
+<Base>
+  <Fragment slot="nav"><Navbar /></Fragment>
+
+  <!-- Hero Section -->
+  <section class="py-16 md:py-24">
+    <div class="container">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Texto -->
+        <div class="space-y-6">
+          <div class="inline-block">
+            <span
+              class="px-4 py-2 rounded-full bg-pri/10 text-pri text-sm font-medium"
+            >
+              👋 Disponible para proyectos
+            </span>
+          </div>
+
+          <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+            Docente especialista en administración
+            <span
+              class="text-gradient bg-gradient-to-r from-pri to-acc bg-clip-text text-transparent"
+            >
+              y desarrollo de sistemas informáticos
+            </span>
+          </h1>
+
+          <p class="text-lg md:text-xl muted leading-relaxed">
+            Creo soluciones tecnológicas reales, enseño desarrollo web moderno y
+            ayudo a empresas a digitalizar sus procesos.
+          </p>
+
+          <div class="flex gap-4 flex-wrap">
+            <a class="btn-pri" href="/proyectos"> Ver proyectos → </a>
+            <a class="btn-ghost" href="/contacto"> Contrátame </a>
+            <a
+              class="btn-ghost"
+              href="https://github.com/Luismi76"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <title>GitHub</title>
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                ></path>
+              </svg>
+              GitHub
+            </a>
+          </div>
         </div>
-      </div>
-      <div class='card p-6'>
-        <div class='rounded-xl w-full h-48 md:h-64 bg-white/5 border border-white/10 flex items-center justify-center'>
-          <span class='text-white/60 text-sm'>Tu imagen/avatar aquí</span>
+
+        <!-- Imagen/Avatar -->
+        <div class="relative">
+          <div class="card p-8 relative overflow-hidden">
+            <!-- Decoración de fondo -->
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-pri/10 to-acc/10 pointer-events-none"
+            >
+            </div>
+
+            <!-- Imagen -->
+            <div
+              class="relative rounded-2xl w-full overflow-hidden bg-gradient-to-br from-pri/20 to-acc/20 border"
+            >
+              <!-- Terminal Hero (versión neutra) -->
+              <div class="relative">
+                <div class="card overflow-hidden p-0 shadow-soft">
+                  <!-- Halo suave -->
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-br from-pri/15 via-transparent to-acc/15"
+                  >
+                  </div>
+
+                  <!-- Barra superior neutra -->
+                  <div
+                    class="flex items-center justify-between px-4 py-2 border-b border bg-card/70"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="inline-block h-3 w-3 rounded-full bg-[rgb(var(--fg)/0.35)]"
+                      ></span>
+                      <span
+                        class="inline-block h-3 w-3 rounded-full bg-[rgb(var(--fg)/0.22)]"
+                      ></span>
+                      <span
+                        class="inline-block h-3 w-3 rounded-full bg-[rgb(var(--fg)/0.12)]"
+                      ></span>
+                    </div>
+                    <div
+                      class="text-xs tracking-wide text-[rgb(var(--fg)/0.55)] font-mono"
+                    >
+                      ~/portfolio — terminal
+                    </div>
+                  </div>
+
+                  <!-- Área de terminal -->
+                  <div
+                    class="terminal-body relative bg-[rgb(var(--bg))] px-5 py-6 md:px-6"
+                  >
+                    <pre
+                      class="select-text font-mono text-sm leading-relaxed text-[rgb(var(--fg))]">
+<span class="text-[rgb(var(--fg)/0.6)]"># Perfil profesional</span>
+<span class="prompt">$</span> whoami
+<span class="output">Luis Miguel Santana</span>
+
+<span class="prompt">$</span> role --show
+<span class="output">Docente | Full-Stack | DevOps pedagógico</span>
+
+<span class="prompt">$</span> stack --top
+<span class="typing" aria-live="polite" /><span class="cursor" aria-hidden="true" />
+      </pre>
+
+                    <div class="mt-6 flex flex-wrap gap-3">
+                      <a class="btn-pri" href="/proyectos">Ver proyectos →</a>
+                      <a class="btn-ghost" href="/contacto">Contrátame</a>
+                      <a
+                        class="btn-ghost"
+                        href="https://github.com/Luismi76"
+                        target="_blank"
+                        rel="noopener">GitHub</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Script de tipeo (igual que antes) -->
+              <script is:inline>
+                (function () {
+                  const prefersReduced = window.matchMedia?.(
+                    "(prefers-reduced-motion: reduce)"
+                  ).matches;
+                  const el =
+                    document.currentScript?.previousElementSibling?.querySelector?.(
+                      ".typing"
+                    ) || document.querySelector(".typing");
+                  const cursor =
+                    document.currentScript?.previousElementSibling?.querySelector?.(
+                      ".cursor"
+                    ) || document.querySelector(".cursor");
+                  if (!el) return;
+
+                  const items = [
+                    "TypeScript · Astro · Tailwind · Node.js",
+                    "FastAPI · PostgreSQL · Docker · CI/CD",
+                    "Zabbix · Proxmox · Linux · Windows Server",
+                    "Docencia FPE · Diseño de prácticas · Evaluación",
+                  ];
+
+                  function setCursorBlink(on) {
+                    if (!cursor) return;
+                    cursor.style.display = "inline-block";
+                    cursor.classList.toggle("blink", on);
+                  }
+
+                  if (prefersReduced) {
+                    el.textContent = items[0];
+                    setCursorBlink(false);
+                    return;
+                  }
+
+                  let i = 0,
+                    j = 0,
+                    del = false;
+                  setCursorBlink(true);
+
+                  function tick() {
+                    const full = items[i];
+                    if (!del) {
+                      j++;
+                      el.textContent = full.slice(0, j);
+                      if (j === full.length) {
+                        del = true;
+                        return setTimeout(tick, 1400);
+                      }
+                    } else {
+                      j--;
+                      el.textContent = full.slice(0, j);
+                      if (j === 0) {
+                        del = false;
+                        i = (i + 1) % items.length;
+                        return setTimeout(tick, 350);
+                      }
+                    }
+                    setTimeout(tick, del ? 35 : 45);
+                  }
+                  tick();
+                })();
+              </script>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Stats Section -->
+    <section class="py-12 border-y border">
+      <div class="container">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center space-y-2">
+            <div class="text-4xl md:text-5xl font-bold text-pri">50+</div>
+            <div class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Proyectos completados
+            </div>
+          </div>
+
+          <div class="text-center space-y-2">
+            <div class="text-4xl md:text-5xl font-bold text-acc">500+</div>
+            <div class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Alumnos formados
+            </div>
+          </div>
+
+          <div class="text-center space-y-2">
+            <div class="text-4xl md:text-5xl font-bold text-pri">5+</div>
+            <div class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Años de experiencia
+            </div>
+          </div>
+
+          <div class="text-center space-y-2">
+            <div class="text-4xl md:text-5xl font-bold text-acc">98%</div>
+            <div class="text-sm text-[rgb(var(--fg)/0.7)]">Satisfacción</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Destacados -->
+    <section class="py-20">
+      <div class="container space-y-12">
+        <div class="text-center space-y-4 max-w-2xl mx-auto">
+          <h2 class="h2">Proyectos destacados</h2>
+          <p class="muted">
+            Una selección de mis trabajos más recientes en producción
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {
+            proyectosDestacados.map((proyecto: Proyecto) => (
+              <article class="card p-6 space-y-4 hover:shadow-lg transition-all hover:-translate-y-1">
+                <div class="flex items-start justify-between">
+                  <h3 class="text-xl font-semibold">{proyecto.data.title}</h3>
+                  <span class="px-2 py-1 text-xs rounded-full bg-green-900/30 text-green-300 dark:bg-green-400/20 dark:text-green-200">
+                    ● Online
+                  </span>
+                </div>
+
+                <p class="text-sm text-[rgb(var(--fg)/0.7)] line-clamp-3">
+                  {proyecto.data.excerpt}
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                  {proyecto.data.tech.slice(0, 3).map((tech: string) => (
+                    <span class="text-xs px-2 py-1 rounded-full bg-surf text-[rgb(var(--fg)/0.7)]">
+                      {tech}
+                    </span>
+                  ))}
+                  {proyecto.data.tech.length > 3 && (
+                    <span class="text-xs px-2 py-1 rounded-full bg-surf text-[rgb(var(--fg)/0.6)]">
+                      +{proyecto.data.tech.length - 3}
+                    </span>
+                  )}
+                </div>
+
+                <div class="pt-4 flex gap-2">
+                  {proyecto.data.demo && (
+                    <a
+                      href={proyecto.data.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-sm text-pri hover:underline"
+                    >
+                      Ver demo →
+                    </a>
+                  )}
+                  <a
+                    href={`/proyectos/${proyecto.slug}`}
+                    class="text-sm text-[rgb(var(--fg)/0.7)] hover:text-[rgb(var(--fg))]"
+                  >
+                    Más info →
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="text-center">
+          <a href="/proyectos" class="btn-ghost inline-flex">
+            Ver todos los proyectos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios Preview -->
+    <section class="py-20 bg-card/30">
+      <div class="container space-y-12">
+        <div class="text-center space-y-4 max-w-2xl mx-auto">
+          <h2 class="h2">¿En qué puedo ayudarte?</h2>
+          <p class="muted">
+            Soluciones profesionales adaptadas a tus necesidades
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-6 space-y-4 text-center">
+            <div class="text-4xl">🌐</div>
+            <h3 class="text-xl font-semibold">Desarrollo Web</h3>
+            <p class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Aplicaciones web modernas, rápidas y optimizadas para SEO
+            </p>
+            <a
+              href="/servicios"
+              class="text-sm text-pri hover:underline inline-block"
+            >
+              Más información →
+            </a>
+          </div>
+
+          <div class="card p-6 space-y-4 text-center">
+            <div class="text-4xl">🎓</div>
+            <h3 class="text-xl font-semibold">Formación</h3>
+            <p class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Cursos personalizados y mentoring para desarrolladores
+            </p>
+            <a
+              href="/cursos"
+              class="text-sm text-pri hover:underline inline-block"
+            >
+              Ver cursos →
+            </a>
+          </div>
+
+          <div class="card p-6 space-y-4 text-center">
+            <div class="text-4xl">🔧</div>
+            <h3 class="text-xl font-semibold">Consultoría</h3>
+            <p class="text-sm text-[rgb(var(--fg)/0.7)]">
+              Asesoramiento técnico y arquitectura de software
+            </p>
+            <a
+              href="/servicios"
+              class="text-sm text-pri hover:underline inline-block"
+            >
+              Saber más →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="py-20">
+      <div class="container space-y-12">
+        <div class="text-center space-y-4">
+          <h2 class="h2">Lo que dicen mis clientes</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-6 space-y-4">
+            <div
+              class="flex gap-1 text-yellow-500 dark:text-yellow-400"
+              aria-label="5 de 5 estrellas"
+            >
+              ★★★★★
+            </div>
+            <p class="text-[rgb(var(--fg)/0.8)] italic">
+              "Excelente profesional. Entregó el proyecto antes de tiempo y con
+              una calidad excepcional. Totalmente recomendado."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border">
+              <div
+                class="w-10 h-10 rounded-full bg-pri/20 flex items-center justify-center text-sm font-semibold"
+              >
+                MG
+              </div>
+              <div>
+                <div class="font-semibold text-sm">María García</div>
+                <div class="text-xs text-[rgb(var(--fg)/0.6)]">
+                  CEO, StartupTech
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6 space-y-4">
+            <div
+              class="flex gap-1 text-yellow-500 dark:text-yellow-400"
+              aria-label="5 de 5 estrellas"
+            >
+              ★★★★★
+            </div>
+            <p class="text-[rgb(var(--fg)/0.8)] italic">
+              "Sus cursos son muy prácticos y claros. En 3 meses aprendí más que
+              en toda mi carrera universitaria."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border">
+              <div
+                class="w-10 h-10 rounded-full bg-acc/20 flex items-center justify-center text-sm font-semibold"
+              >
+                JR
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Juan Rodríguez</div>
+                <div class="text-xs text-[rgb(var(--fg)/0.6)]">Estudiante</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6 space-y-4">
+            <div
+              class="flex gap-1 text-yellow-500 dark:text-yellow-400"
+              aria-label="5 de 5 estrellas"
+            >
+              ★★★★★
+            </div>
+            <p class="text-[rgb(var(--fg)/0.8)] italic">
+              "Profesional, puntual y con gran capacidad técnica. Nuestro sitio
+              web funciona perfecto."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border">
+              <div
+                class="w-10 h-10 rounded-full bg-pri/20 flex items-center justify-center text-sm font-semibold"
+              >
+                AS
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Ana Sánchez</div>
+                <div class="text-xs text-[rgb(var(--fg)/0.6)]">
+                  Directora, EcoShop
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-20">
+      <div class="container">
+        <div
+          class="card p-8 md:p-12 text-center space-y-6 bg-gradient-to-br from-pri/10 to-acc/10 border-strong"
+        >
+          <h2 class="text-3xl md:text-4xl font-bold">
+            ¿Tienes un proyecto en mente?
+          </h2>
+          <p class="text-lg text-[rgb(var(--fg)/0.7)] max-w-2xl mx-auto">
+            Cuéntame tu idea y trabajemos juntos para hacerla realidad. Respondo
+            en menos de 24 horas.
+          </p>
+          <div class="flex gap-4 justify-center flex-wrap">
+            <a href="/contacto" class="btn-pri"> Hablemos de tu proyecto → </a>
+            <a href="/servicios" class="btn-ghost"> Ver servicios </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Fragment slot="footer"><Footer /></Fragment>
   </section>
 
-  <Fragment slot='footer'><Footer /></Fragment>
+  <style>
+    .text-gradient {
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 </Base>

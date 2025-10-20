@@ -1,0 +1,63 @@
+local_backend: true  # ← habilita modo local sin login
+
+backend:
+  name: test-repo     # placeholder para local; en producción lo cambiarás (ver paso 6)
+  branch: main
+
+media_folder: "public/images/uploads"  # dónde se guardan los ficheros
+public_folder: "/images/uploads"       # cómo se referencian en la web
+
+locale: "es"
+
+collections:
+  # ===== BLOG ===== (usa tu colección 'blog' del config.ts)
+  - name: "blog"
+    label: "Blog"
+    label_singular: "Entrada"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    fields:
+      - { name: "title", label: "Título", widget: "string" }
+      - { name: "excerpt", label: "Resumen", widget: "text", hint: "Máx. 280 caracteres" }
+      - { name: "pubDate", label: "Fecha publicación", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { name: "updatedDate", label: "Fecha actualización", widget: "datetime", required: false, format: "YYYY-MM-DD", time_format: false }
+      - { name: "tags", label: "Etiquetas", widget: "list", default: [] }
+      - { name: "cover", label: "Imagen de portada", widget: "image", required: false }
+      - { name: "draft", label: "Borrador", widget: "boolean", default: false }
+      - { name: "body", label: "Contenido", widget: "markdown" }
+
+  # ===== PROYECTOS ===== (compatible con tu schema de 'proyectos')
+  - name: "proyectos"
+    label: "Proyectos"
+    label_singular: "Proyecto"
+    folder: "src/content/proyectos"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "proyectos/{{slug}}"
+    fields:
+      - { name: "title", label: "Título", widget: "string" }
+      - { name: "excerpt", label: "Resumen", widget: "text" }
+      - { name: "tech", label: "Tecnologías", widget: "list", field: { label: "Tecnología", name: "item", widget: "string" }, min: 1 }
+      - { name: "demo", label: "URL Demo", widget: "string", required: false }
+      - { name: "repo", label: "URL Repo", widget: "string", required: false }
+      - { name: "status", label: "Estado", widget: "select", options: ["online", "offline"], default: "online" }
+      - { name: "body", label: "Contenido", widget: "markdown", required: false }
+
+  # ===== CURSOS ===== (compatible con tu schema ampliado)
+  - name: "cursos"
+    label: "Cursos"
+    label_singular: "Curso"
+    folder: "src/content/cursos"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "cursos/{{slug}}"
+    fields:
+      - { name: "title", label: "Título", widget: "string" }
+      - { name: "resumen", label: "Resumen", widget: "text" }
+      - { name: "duracion", label: "Duración", widget: "string", required: false, hint: "Ej: 60 horas" }
+      - { name: "horas", label: "Horas (legacy)", widget: "number", required: false }
+      - { name: "nivel", label: "Nivel", widget: "string", required: false }
+      - { name: "requisitos", label: "Requisitos", widget: "list", required: false }
+      - { name: "body", label: "Contenido", widget: "markdown" }

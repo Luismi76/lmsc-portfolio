@@ -1,0 +1,148 @@
+---
+import Base from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+type Post = CollectionEntry<"blog">;
+
+// Obtener posts publicados y ordenarlos por fecha (más reciente primero)
+const allPosts: Post[] = (await getCollection("blog", ({ data }: { data: Post["data"] }) => !data.draft))
+  .sort((a: Post, b: Post) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+// Filtro por etiqueta via ?tag=
+const url = new URL(Astro.request.url);
+const rawTag = url.searchParams.get("tag");
+const tag = (rawTag ? String(rawTag) : "").toLowerCase();
+
+const filtered: Post[] = tag
+  ? allPosts.filter((p: Post) =>
+      (p.data.tags || []).map((t: string) => t.toLowerCase()).includes(tag)
+    )
+  : allPosts;
+
+// Paginación (9 por página)
+const PAGE_SIZE = 9;
+const pageParam = url.searchParams.get("page");
+const page = Math.max(1, Number(pageParam ?? 1));
+const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+const start = (page - 1) * PAGE_SIZE;
+const end = page * PAGE_SIZE;
+const pagePosts: Post[] = filtered.slice(start, end);
+
+// Todas las etiquetas (para la UI)
+const tags: string[] = Array.from(
+  new Set(
+    allPosts.flatMap((p: Post) =>
+      (p.data.tags || []).map((t: string) => t.trim()).filter((t: string) => !!t)
+    )
+  )
+).sort((a: string, b: string) => a.localeCompare(b));
+---
+
+<Base title="Blog — LMSC" description="Artículos sobre desarrollo, docencia y sistemas.">
+  <Fragment slot="nav"><Navbar /></Fragment>
+
+  <section class="container py-10 space-y-6">
+    <header class="text-center space-y-3">
+      <h1 class="h1">Blog</h1>
+      <p class="muted">Artículos técnicos y de formación.</p>
+    </header>
+
+    <!-- Filtro por etiqueta -->
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-2 justify-center">
+        <a href="/blog" class={"filter-btn " + (tag === "" ? "active" : "")}>Todas</a>
+        {tags.map((t: string) => (
+          <a
+            href={`/blog?tag=${encodeURIComponent(t)}`}
+            class={"filter-btn " + (tag === t.toLowerCase() ? "active" : "")}
+          >
+            {t}
+          </a>
+        ))}
+      </div>
+    )}
+
+    <!-- Grid de posts -->
+    <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {pagePosts.map((post: Post) => (
+        <li class="card p-6 space-y-3">
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold">
+              <a class="hover:underline" href={`/blog/${post.slug}`}>{post.data.title}</a>
+            </h3>
+            <p class="text-sm muted">{post.data.excerpt}</p>
+            <p class="text-xs text-[rgb(var(--fg)/0.6)]">
+              {post.data.pubDate.toLocaleDateString("es-ES", { year:"numeric", month:"long", day:"2-digit" })}
+            </p>
+          </div>
+
+          {post.data.tags && post.data.tags.length > 0 && (
+            <ul class="flex flex-wrap gap-2 pt-1">
+              {post.data.tags.slice(0,4).map((t: string) => (
+                <li class="tech-chip" data-tech={t}>{t}</li>
+              ))}
+              {post.data.tags.length > 4 && (
+                <li class="tech-chip more">+{post.data.tags.length - 4}</li>
+              )}
+            </ul>
+          )}
+
+          <div class="pt-2">
+            <a class="btn-ghost text-sm" href={`/blog/${post.slug}`}>Leer más →</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Paginación -->
+    {totalPages > 1 && (
+      <nav class="flex items-center justify-center gap-2 pt-4">
+        {Array.from({ length: totalPages }).map((_, i: number) => {
+          const n = i + 1;
+          const params = new URLSearchParams();
+          if (tag) params.set("tag", tag);
+          if (n > 1) params.set("page", String(n));
+          const href = params.toString() ? `/blog?${params}` : "/blog";
+          return (
+            <a href={href} class={"filter-btn " + (n === page ? "active" : "")}>{n}</a>
+          );
+        })}
+      </nav>
+    )}
+  </section>
+
+  <Fragment slot="footer"><Footer /></Fragment>
+</Base>
+
+<script is:inline>
+  // Colorea chips por etiqueta (igual que en proyectos)
+  (function () {
+    const chips = Array.from(document.querySelectorAll('.tech-chip'));
+    function hashHue(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h%360;}
+    function paint(){
+      const dark=document.documentElement.classList.contains('dark');
+      chips.forEach(el=>{
+        const name=(el.getAttribute('data-tech')||el.textContent||'').toString();
+        const hue=hashHue(name.toLowerCase());
+        el.style.backgroundColor=`hsl(${hue} 70% ${dark?22:88}% / 1)`;
+        el.style.color= dark ? 'white' : 'black';
+        el.style.borderColor = dark ? 'hsl(0 0% 100% / .18)' : 'hsl(0 0% 0% / .12)';
+      });
+    }
+    const mo=new MutationObserver(paint);
+    mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+    paint();
+  })();
+</script>
+
+<style>
+  .filter-btn { @apply btn-base bg-card border text-[rgb(var(--fg))]; }
+  .filter-btn:hover { @apply -translate-y-0.5 shadow; background: rgb(var(--surf)); }
+  .filter-btn.active { background: rgb(var(--pri)); color: rgb(var(--pri-fg)); border-color: transparent; }
+
+  .tech-chip { @apply text-[11px] px-2 py-1 rounded-full border; line-height:1.2; transition:transform .15s ease; }
+  .tech-chip:hover { transform: translateY(-1px); }
+  .tech-chip.more { background: rgb(var(--surf)); color: rgb(var(--fg) / 0.75); border-color: rgb(var(--border) / 0.12); }
+</style>

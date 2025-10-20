@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin — LMSC</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Fuerza init manual para evitar errores de timing -->
+    <script>window.CMS_MANUAL_INIT = true;</script>
+  </head>
+  <body>
+    <!-- Contenedor explícito -->
+    <div id="nc-root"></div>
+
+    <!-- Librería Decap CMS -->
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+    <!-- Boot cuando todo esté listo -->
+    <script>
+      (function boot() {
+        if (!window.CMS) { return setTimeout(boot, 40); }
+        // Carga /admin/config.yml automáticamente
+        window.CMS.init({ config: { load_config_file: true } });
+        console.log('[Decap] init lanzado');
+      })();
+    </script>
+  </body>
+</html>

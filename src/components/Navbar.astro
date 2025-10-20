@@ -1,130 +1,202 @@
 ---
 const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/proyectos', label: 'Proyectos' },
-  { href: '/cursos', label: 'Cursos' },
-  { href: '/servicios', label: 'Servicios' },
-  { href: '/sobre-mi', label: 'Sobre mí' },
-  { href: '/contacto', label: 'Contacto' }
+  { href: "/", label: "Inicio" },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/cursos", label: "Cursos" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/blog", label: "Blog" },            // ← añadido
+  { href: "/sobre-mi", label: "Sobre mí" },
+  { href: "/contacto", label: "Contacto" },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 bg-bg/80 backdrop-blur-lg border-b border-white/10">
+<header class="sticky top-0 z-50 bg-[rgb(var(--bg))/0.8] backdrop-blur-lg border-b border">
   <nav class="container flex items-center justify-between py-4">
     <!-- Logo -->
-    <a href="/" class="font-bold text-xl tracking-tight text-white hover:text-pri transition-colors">
+    <a
+      href="/"
+      class="font-bold text-xl tracking-tight text-[rgb(var(--fg))] hover:text-[rgb(var(--pri))] transition-colors"
+    >
       LMSC
     </a>
 
     <!-- Desktop Navigation -->
     <ul class="hidden md:flex items-center gap-6 text-sm">
-      {links.map((link) => (
-        <li>
-          <a 
-            href={link.href}
-            class={`relative text-white/80 hover:text-white transition-colors py-2 ${
-              currentPath === link.href ? 'text-white font-medium' : ''
-            }`}
-          >
-            {link.label}
-            {currentPath === link.href && (
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-pri rounded-full"></span>
-            )}
-          </a>
-        </li>
-      ))}
+      {
+        links.map((link) => {
+          const active = currentPath === link.href;
+          return (
+            <li>
+              <a
+                href={link.href}
+                class={`relative py-2 transition-colors ${
+                  active
+                    ? "text-[rgb(var(--fg))] font-medium"
+                    : "text-[rgb(var(--fg)/0.8)] hover:text-[rgb(var(--fg))]"
+                }`}
+              >
+                {link.label}
+                {active && (
+                  <span class="absolute bottom-0 left-0 w-full h-0.5 bg-[rgb(var(--pri))] rounded-full" />
+                )}
+              </a>
+            </li>
+          );
+        })
+      }
     </ul>
 
+    <!-- Botón/es de tema (desktop + opcional móvil via .js-theme-toggle) -->
+    <button
+      type="button"
+      class="js-theme-toggle btn-icon border bg-card hover:bg-[rgb(var(--surf))]"
+      aria-label="Cambiar tema"
+      title="Cambiar tema"
+    >
+      <span class="js-theme-icon inline-block align-middle">🌙</span>
+    </button>
+
     <!-- Mobile Menu Button -->
-    <button 
-      id="mobile-menu-btn"
-      class="md:hidden text-white p-2 hover:bg-white/5 rounded-lg transition-colors"
+    <button
+      class="md:hidden text-[rgb(var(--fg))] p-2 hover:bg-[rgb(var(--surf))] rounded-lg transition-colors js-mobile-menu-btn"
       aria-label="Abrir menú"
       aria-expanded="false"
     >
-      <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      <svg class="w-6 h-6 js-menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"></path>
       </svg>
-      <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      <svg class="w-6 h-6 js-close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"></path>
       </svg>
     </button>
   </nav>
 
   <!-- Mobile Navigation -->
-  <div 
-    id="mobile-menu"
-    class="md:hidden hidden border-t border-white/10"
-  >
+  <div class="md:hidden hidden border-t border js-mobile-menu">
     <ul class="container py-4 space-y-1">
-      {links.map((link) => (
-        <li>
-          <a 
-            href={link.href}
-            class={`block px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-colors ${
-              currentPath === link.href ? 'text-white bg-white/5 font-medium' : ''
-            }`}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
+      {
+        links.map((link) => {
+          const active = currentPath === link.href;
+          return (
+            <li>
+              <a
+                href={link.href}
+                class={`block px-4 py-3 rounded-lg transition-colors ${
+                  active
+                    ? "text-[rgb(var(--fg))] bg-[rgb(var(--surf))] font-medium"
+                    : "text-[rgb(var(--fg)/0.85)] hover:text-[rgb(var(--fg))] hover:bg-[rgb(var(--surf))]"
+                }`}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
     </ul>
+
+    <!-- Botón tema también en el menú móvil -->
+    <div class="container pb-4">
+      <button
+        type="button"
+        class="js-theme-toggle btn-icon border bg-card hover:bg-[rgb(var(--surf))] w-full justify-center"
+        aria-label="Cambiar tema"
+        title="Cambiar tema"
+      >
+        <span class="js-theme-icon inline-block align-middle">🌙</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<script>
-  // Mobile menu toggle
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
-  const closeIcon = document.getElementById('close-icon');
+<script is:inline>
+  // ===== THEME =====
+  (function () {
+    const root = document.documentElement;
 
-  menuBtn?.addEventListener('click', () => {
-    const isOpen = mobileMenu?.classList.toggle('hidden');
-    menuIcon?.classList.toggle('hidden');
-    closeIcon?.classList.toggle('hidden');
-    menuBtn?.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-  });
-
-  // Close menu when clicking on a link
-  const mobileLinks = mobileMenu?.querySelectorAll('a');
-  mobileLinks?.forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-      menuBtn?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // Close menu on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !mobileMenu?.classList.contains('hidden')) {
-      mobileMenu?.classList.add('hidden');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-      menuBtn?.setAttribute('aria-expanded', 'false');
+    function getSystemPref() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark' : 'light';
     }
-  });
+    function getStored() {
+      try { return localStorage.getItem('theme'); } catch { return null; }
+    }
+    function applyTheme(next) {
+      if (next === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      document.querySelectorAll('.js-theme-icon').forEach((el) => {
+        el.textContent = next === 'dark' ? '🌙' : '☀️';
+      });
+    }
+
+    // Estado inicial (usa localStorage, si no, sistema)
+    applyTheme(getStored() || getSystemPref());
+
+    // Toggle en todos los botones
+    document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const current = root.classList.contains('dark') ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    });
+
+    // Si cambia preferencia del sistema y no hay preferencia guardada, respeta sistema
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener?.('change', () => {
+        if (!getStored()) applyTheme(getSystemPref());
+      });
+    } catch {}
+  })();
+
+  // ===== MOBILE MENU =====
+  (function () {
+    const btn = document.querySelector('.js-mobile-menu-btn');
+    const menu = document.querySelector('.js-mobile-menu');
+    const menuIcon = document.querySelector('.js-menu-icon');
+    const closeIcon = document.querySelector('.js-close-icon');
+
+    btn?.addEventListener('click', () => {
+      const wasHidden = menu?.classList.toggle('hidden');
+      // toggle icons
+      menuIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', wasHidden ? 'false' : 'true');
+    });
+
+    // Cerrar al pulsar un enlace
+    menu?.querySelectorAll('a')?.forEach((a) => {
+      a.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        menuIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+        btn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        menuIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+        btn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
 </script>
 
 <style>
-  /* Smooth animations */
-  #mobile-menu {
-    animation: slideDown 0.2s ease-out;
-  }
-
+  /* Animación suave del menú móvil */
+  .js-mobile-menu { animation: slideDown 0.18s ease-out; }
   @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 </style>
