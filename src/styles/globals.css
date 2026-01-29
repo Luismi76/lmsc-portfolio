@@ -2,113 +2,145 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== Tema LIGHT (por defecto) ===== */
-:root {
-  color-scheme: light;
+@layer base {
+  :root {
+    /* Brutalist Palette */
+    --background: 60 30% 96%;
+    /* #FAF9F6 */
+    --foreground: 0 0% 5%;
+    /* #0D0D0D */
 
-  /* Fondo y superficies */
-  --bg:   248 250 252; /* slate-50 */
-  --card: 255 255 255; /* white */
-  --surf: 241 245 249; /* slate-100 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
 
-  /* Texto y borde (buen contraste AA) */
-  --fg:     17 24 39;   /* slate-900 */
-  --muted:  71 85 105;  /* slate-500 */
-  --border: 0 0 0;      /* usamos opacidad en clase .border */
+    --primary: 262 100% 60%;
+    --primary-foreground: 0 0% 100%;
 
-  /* Accesibles (>=4.5:1 sobre fondo) */
-  --pri:    30 64 175;  /* blue-800 */
-  --pri-fg: 255 255 255;/* texto sobre primario */
-  --acc:    16 185 129; /* emerald-500 */
+    --secondary: 47 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 0%;
+
+    --radius: 0px;
+    --shadow-hard: 4px 4px 0px 0px #000000;
+    --shadow-hard-hover: 8px 8px 0px 0px #000000;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 60 30% 96%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 60 30% 96%;
+
+    --primary: 262 100% 70%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 47 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --border: 0 0% 100%;
+    --shadow-hard: 4px 4px 0px 0px #ffffff;
+    --shadow-hard-hover: 8px 8px 0px 0px #ffffff;
+  }
 }
 
-/* ===== Tema DARK ===== */
-.dark {
-  color-scheme: dark;
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
 
-  --bg:   15 23 42;   /* slate-900 */
-  --card: 17 24 39;   /* slate-800/900 */
-  --surf: 30 41 59;   /* slate-700 */
-
-  --fg:     241 245 249; /* slate-100 */
-  --muted:  148 163 184; /* slate-400 */
-  --border: 255 255 255;
-
-  --pri:    96 165 250;  /* blue-400 */
-  --pri-fg: 3 7 18;      /* near-black; mejor legibilidad */
-  --acc:    52 211 153;  /* emerald-400 */
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 }
 
-/* ===== Base de página ===== */
-html, body { height: 100%; }
-body { background: rgb(var(--bg)); color: rgb(var(--fg)); @apply antialiased; }
-.container { @apply max-w-6xl mx-auto px-4; }
-
-/* ===== Utilidades semánticas ===== */
-.border { border-color: rgb(var(--border) / 0.12); }          /* auto tema */
-.border-strong { border-color: rgb(var(--border) / 0.22); }
-
-.card { @apply rounded-2xl border shadow-soft bg-card; }
-.surface { background: rgb(var(--surf)); }
-.muted   { color: rgb(var(--muted)); }
-
-/* ===== Botones accesibles (AA) con variantes ===== */
 @layer components {
-  .btn-base {
-    @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 font-medium transition;
+  /* Brutalist Utilities - Native CSS to avoid @apply loops */
+
+  .brutal-border {
+    border-width: 2px;
+    border-style: solid;
+    border-color: black;
   }
-  .btn-base:hover { @apply -translate-y-0.5 shadow; }
 
-  /* Alias para compatibilidad con código existente */
-  .btn { @apply btn-base; }
-
-  /* Primario */
-  .btn-pri {
-    @apply btn-base;
-    background: rgb(var(--pri));
-    color: rgb(var(--pri-fg));
-    text-decoration: none;
+  .dark .brutal-border {
+    border-color: white;
   }
-  .btn-pri:hover { filter: brightness(0.95); }
-  .btn-pri:active { transform: translateY(0); }
 
-  /* Fantasma / contorno suave */
-  .btn-ghost {
-    @apply btn-base bg-card border;
-    color: rgb(var(--fg));
-    text-decoration: none;
+  .brutal-shadow {
+    box-shadow: var(--shadow-hard);
   }
-  .btn-ghost:hover { background: rgb(var(--surf)); }
 
-  /* Botón compacto para iconos */
-  .btn-icon { @apply btn-base px-3; }
+  .brutal-card {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-width: 2px;
+    border-color: black;
+    padding: 1.5rem;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-hard);
+  }
 
-  /* Accesibilidad foco */
-  .btn-pri:focus-visible,
-  .btn-ghost:focus-visible,
-  .btn-icon:focus-visible,
-  .btn:focus-visible {
-    @apply outline-none ring-2 ring-offset-2;
-    --tw-ring-color: rgb(var(--pri));
+  .dark .brutal-card {
+    border-color: white;
+  }
+
+  .brutal-card:hover {
+    box-shadow: var(--shadow-hard-hover);
+    transform: translate(-2px, -2px);
+  }
+
+  .brutal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-width: 2px;
+    border-color: black;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .dark .brutal-btn {
+    border-color: white;
+  }
+
+  .brutal-btn:hover {
+    box-shadow: var(--shadow-hard-hover);
+    transform: translate(-2px, -2px);
+  }
+
+  .brutal-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-width: 2px;
+    border-color: black;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .dark .brutal-btn-secondary {
+    border-color: white;
+  }
+
+  .brutal-btn-secondary:hover {
+    box-shadow: var(--shadow-hard-hover);
+    transform: translate(-2px, -2px);
   }
 }
-
-/* ===== Links / Titulares ===== */
-a { color: rgb(var(--pri)); }
-a:hover { text-decoration: underline; }
-
-.h1 { @apply text-3xl md:text-5xl font-bold tracking-tight; }
-.h2 { @apply text-2xl md:text-3xl font-semibold; }
-
-/* ===== Overrides mínimos para clases antiguas =====
-   Esto permite no tocar todos los componentes de golpe. */
-html:not(.dark) .text-white,
-html:not(.dark) .hover\:text-white:hover { color: rgb(var(--fg)) !important; }
-
-html:not(.dark) .text-white\/80 { color: rgb(var(--fg) / 0.8) !important; }
-html:not(.dark) .text-white\/70 { color: rgb(var(--fg) / 0.7) !important; }
-html:not(.dark) .text-white\/60 { color: rgb(var(--fg) / 0.6) !important; }
-
-html:not(.dark) .border-white\/10 { border-color: rgb(0 0 0 / 0.10) !important; }
-html:not(.dark) .bg-white\/5     { background-color: rgb(0 0 0 / 0.05) !important; }
-html:not(.dark) .hover\:bg-white\/5:hover { background-color: rgb(0 0 0 / 0.05) !important; }

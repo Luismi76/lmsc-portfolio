@@ -1,0 +1,39 @@
+---
+interface Props {
+    class?: string;
+    cols?: 1 | 2 | 3;
+    rows?: 1 | 2;
+    title?: string;
+}
+
+const { class: className, cols = 1, rows = 1, title } = Astro.props;
+
+// Calculate span classes
+const colSpan =
+    cols === 2
+        ? "md:col-span-2"
+        : cols === 3
+          ? "md:col-span-3"
+          : "md:col-span-1";
+const rowSpan = rows === 2 ? "md:row-span-2" : "md:row-span-1";
+---
+
+<article
+    class:list={[
+        "glass rounded-xl p-6 relative overflow-hidden transition-all duration-300 hover:scale-[1.02] group border border-white/10",
+        colSpan,
+        rowSpan,
+        className,
+    ]}
+>
+    <div
+        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+    >
+    </div>
+
+    {title && <h3 class="text-lg font-bold mb-2 z-10 relative">{title}</h3>}
+
+    <div class="relative z-10 h-full w-full">
+        <slot />
+    </div>
+</article>

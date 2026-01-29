@@ -5,6 +5,7 @@ export const proyectoSchema = z.object({
   title: z.string(),
   excerpt: z.string(),
   tech: z.array(z.string()).min(1, "Debes indicar al menos 1 tecnología"),
+  image: z.string().optional(),
   demo: z.string().url().optional(),
   repo: z.string().url().optional(),
   status: z.enum(["online", "offline"]).default("online"),

@@ -1,16 +1,19 @@
-local_backend: true  # ← habilita modo local sin login
-
+# Configuración condicional: en local usa test-repo, en producción usa GitHub
 backend:
-  name: test-repo     # placeholder para local; en producción lo cambiarás (ver paso 6)
+  name: git-gateway
   branch: main
 
-media_folder: "public/images/uploads"  # dónde se guardan los ficheros
-public_folder: "/images/uploads"       # cómo se referencian en la web
+# Opcional: mantén el backend local solo para desarrollo
+# Decap CMS ignorará esto en producción si usas la versión correcta
+local_backend: true
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
 
 locale: "es"
 
 collections:
-  # ===== BLOG ===== (usa tu colección 'blog' del config.ts)
+  # ===== BLOG =====
   - name: "blog"
     label: "Blog"
     label_singular: "Entrada"
@@ -28,7 +31,7 @@ collections:
       - { name: "draft", label: "Borrador", widget: "boolean", default: false }
       - { name: "body", label: "Contenido", widget: "markdown" }
 
-  # ===== PROYECTOS ===== (compatible con tu schema de 'proyectos')
+  # ===== PROYECTOS =====
   - name: "proyectos"
     label: "Proyectos"
     label_singular: "Proyecto"
@@ -45,7 +48,7 @@ collections:
       - { name: "status", label: "Estado", widget: "select", options: ["online", "offline"], default: "online" }
       - { name: "body", label: "Contenido", widget: "markdown", required: false }
 
-  # ===== CURSOS ===== (compatible con tu schema ampliado)
+  # ===== CURSOS =====
   - name: "cursos"
     label: "Cursos"
     label_singular: "Curso"
