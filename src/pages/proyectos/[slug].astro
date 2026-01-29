@@ -1,74 +1,130 @@
 ---
-import Base from '@/layouts/BaseLayout.astro';
-import Navbar from '@/components/Navbar.astro';
-import Footer from '@/components/Footer.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
 
-type Proyecto = CollectionEntry<'proyectos'>;
+type Proyecto = CollectionEntry<"proyectos">;
 
-// ✅ Prerenderizar como página estática
 export const prerender = true;
 
-// ✅ Esta función es obligatoria para rutas dinámicas en build estático
 export async function getStaticPaths() {
-  const proyectos = await getCollection('proyectos');
+  const proyectos = await getCollection("proyectos");
   return proyectos.map((entry: Proyecto) => ({
     params: { slug: entry.slug },
-    props: { entry }
+    props: { entry },
   }));
 }
 
-// Tipado de props
-interface Props { entry: Proyecto; }
-
-// Obtenemos el proyecto desde props (pasado por getStaticPaths)
+interface Props {
+  entry: Proyecto;
+}
 const { entry } = Astro.props as Props;
 const { Content } = await entry.render();
-
-// ✅ Forzamos tipado a string[] en el frontmatter (no en el template)
-const tech: string[] = Array.isArray(entry.data.tech) ? entry.data.tech.map(String) : [];
+const tech: string[] = Array.isArray(entry.data.tech)
+  ? entry.data.tech.map(String)
+  : [];
+const { image } = entry.data;
 ---
 
-<Base title={`${entry.data.title} — Proyecto`} description={entry.data.excerpt}>
+<Base
+  title={`${entry.data.title} — Proyecto | LMSC`}
+  description={entry.data.excerpt}
+  image={entry.data.image || "/og-default.jpg"}
+  canonicalPath={`/proyectos/${entry.slug}`}
+  type="article"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
-  <section class="container py-10">
-    <article class="max-w-3xl mx-auto space-y-6">
-      <header class="space-y-4">
-        <h1 class="text-3xl md:text-4xl font-bold">{entry.data.title}</h1>
-        <p class="muted">{entry.data.excerpt}</p>
+  <section class="container py-12">
+    <!-- Breadcrumb simple -->
+    <a
+      href="/proyectos"
+      class="inline-block mb-8 font-bold hover:underline opacity-60 uppercase tracking-widest"
+      >&larr; Volver a Proyectos</a
+    >
 
-        <!-- Techs + estado -->
-        <div class="flex flex-wrap gap-2">
-          {tech.map((t) => (
-            <span class="tech-chip" data-tech={t} title={t}>{t}</span>
-          ))}
-          <span class={
-            "badge-state " + (entry.data.status === 'online'
-              ? "state-online"
-              : "state-other")
-          }>
+    <article class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <header class="mb-12 border-b-4 border-black dark:border-white pb-8">
+        <div
+          class="flex flex-col md:flex-row gap-8 items-start justify-between"
+        >
+          <div class="space-y-4">
+            <h1
+              class="text-5xl md:text-7xl font-black uppercase tracking-tighter loading-none"
+            >
+              {entry.data.title}
+            </h1>
+            <div class="flex flex-wrap gap-3">
+              {
+                tech.map((t) => (
+                  <span class="px-3 py-1 bg-white text-black border-2 border-black font-bold text-sm uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    {t}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Status Badge -->
+          <div
+            class={`px-4 py-2 border-2 border-black font-black uppercase tracking-widest ${entry.data.status === "online" ? "bg-green-400 text-black" : "bg-gray-200 text-gray-500"}`}
+          >
             {entry.data.status}
-          </span>
+          </div>
         </div>
 
-        <!-- Acciones -->
-        <div class="flex gap-2 flex-wrap">
-          {entry.data.demo && (
-            <a href={entry.data.demo} class="btn-pri" target="_blank" rel="noopener noreferrer">
-              Abrir demo
-            </a>
-          )}
-          {entry.data.repo && (
-            <a href={entry.data.repo} class="btn-ghost" target="_blank" rel="noopener noreferrer">
-              Ver código
-            </a>
-          )}
+        <p
+          class="text-xl md:text-2xl mt-8 font-medium opacity-90 leading-relaxed border-l-4 border-primary pl-6"
+        >
+          {entry.data.excerpt}
+        </p>
+
+        <!-- Links -->
+        <div class="flex gap-4 mt-8">
+          {
+            entry.data.demo && (
+              <a
+                href={entry.data.demo}
+                target="_blank"
+                class="brutal-btn text-lg"
+              >
+                VER DEMO EN VIVO
+              </a>
+            )
+          }
+          {
+            entry.data.repo && (
+              <a
+                href={entry.data.repo}
+                target="_blank"
+                class="brutal-btn-secondary text-lg"
+              >
+                CÓDIGO FUENTE
+              </a>
+            )
+          }
         </div>
       </header>
 
-      <!-- Contenido del markdown -->
-      <div class="content">
+      <!-- Main Image -->
+      {
+        image && (
+          <div class="mb-12 border-4 border-black bg-gray-100 dark:bg-zinc-800 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_white]">
+            <img
+              src={image}
+              alt={entry.data.title}
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        )
+      }
+
+      <!-- Content -->
+      <div
+        class="brutal-content bg-white dark:bg-zinc-900 border-2 border-black dark:border-white p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_white]"
+      >
         <Content />
       </div>
     </article>
@@ -77,69 +133,64 @@ const tech: string[] = Array.isArray(entry.data.tech) ? entry.data.tech.map(Stri
   <Fragment slot="footer"><Footer /></Fragment>
 </Base>
 
-<!-- Color automático de chips y respuesta a cambio de tema -->
-<script is:inline>
-  (function () {
-    const chips = Array.from(document.querySelectorAll('.tech-chip'));
-
-    function hashHue(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-      return h % 360;
-    }
-    function paintChip(el, name) {
-      const hue = hashHue(name.toLowerCase());
-      const isDark = document.documentElement.classList.contains('dark');
-      const bg = `hsl(${hue} 70% ${isDark ? 22 : 88}% / 1)`;
-      el.style.backgroundColor = bg;
-      el.style.color = isDark ? 'white' : 'black';
-      el.style.borderColor = isDark ? 'hsl(0 0% 100% / .18)' : 'hsl(0 0% 0% / .12)';
-    }
-    function paintAll() {
-      chips.forEach(ch => paintChip(ch, ch.getAttribute('data-tech') || ''));
-    }
-    paintAll();
-    const mo = new MutationObserver(paintAll);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-  })();
-</script>
-
-<style>
-  /* Chips de tecnología (auto-color via JS) */
-  .tech-chip {
-    @apply text-[11px] px-2 py-1 rounded-full border;
-    line-height: 1.2;
-    transition: transform .15s ease;
-  }
-  .tech-chip:hover { transform: translateY(-1px); }
-
-  /* Badges de estado */
-  .badge-state { @apply text-[11px] px-2 py-0.5 rounded-full; }
-  .state-online {
-    background: color-mix(in oklab, #22c55e 18%, transparent);
-    color: color-mix(in oklab, #22c55e 85%, white);
-  }
-  .dark .state-online {
-    background: color-mix(in oklab, #22c55e 18%, black);
-    color: #bbf7d0; /* green-200 */
-  }
-  .state-other {
-    background: rgb(var(--fg) / 0.06);
-    color: rgb(var(--fg) / 0.7);
+<style is:global>
+  /* Brutalist Typography for Markdown */
+  .brutal-content h1,
+  .brutal-content h2,
+  .brutal-content h3 {
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.02em;
   }
 
-  /* Tipografía del contenido (markdown) sin depender de typography plugin */
-  .content :where(h2,h3,h4) { color: rgb(var(--fg)); font-weight: 700; line-height: 1.2; margin: 1.2em 0 .6em; }
-  .content h2 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); }
-  .content h3 { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
-  .content p, .content ul, .content ol { color: rgb(var(--fg) / 0.88); line-height: 1.75; margin: .75rem 0; }
-  .content a { color: rgb(var(--pri)); text-decoration: underline; }
-  .content code { background: rgb(var(--fg) / 0.06); padding: .15rem .35rem; border-radius: .35rem; }
-  .content pre { background: rgb(var(--fg) / 0.08); padding: 1rem; border-radius: .75rem; overflow: auto; }
-  .content blockquote {
-    border-left: 3px solid rgb(var(--pri)); padding-left: .9rem;
-    color: rgb(var(--fg) / 0.8);
+  .brutal-content h2 {
+    font-size: 2.5rem;
+    border-bottom: 4px solid #000;
+    padding-bottom: 0.5rem;
   }
-  .content img { border-radius: .75rem; }
-  .content hr { border: none; height: 1px; background: rgb(var(--border) / .12); margin: 1.5rem 0; }
+  .dark .brutal-content h2 {
+    border-color: #fff;
+  }
+
+  .brutal-content p {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+
+  .brutal-content ul,
+  .brutal-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .brutal-content li {
+    margin-bottom: 0.5rem;
+    list-style-type: square;
+    font-weight: 500;
+  }
+
+  .brutal-content code {
+    background: #000;
+    color: #fff;
+    padding: 0.2em 0.4em;
+    font-weight: bold;
+    font-family: monospace;
+  }
+  .dark .brutal-content code {
+    background: #fff;
+    color: #000;
+  }
+
+  .brutal-content pre {
+    background: #000 !important;
+    border: 2px solid #000;
+    border-radius: 0;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.2);
+  }
 </style>

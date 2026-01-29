@@ -40,7 +40,11 @@ const tags: string[] = Array.from(
 ).sort((a: string, b: string) => a.localeCompare(b));
 ---
 
-<Base title="Blog — LMSC" description="Artículos sobre desarrollo, docencia y sistemas.">
+<Base
+  title="Blog — Desarrollo Web, Docencia y Sistemas | LMSC"
+  description="Artículos técnicos sobre desarrollo web, TypeScript, React, arquitectura de software y formación. Guías prácticas y lecciones aprendidas en proyectos reales."
+  canonicalPath="/blog"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
   <section class="container py-10 space-y-6">
@@ -138,7 +142,7 @@ const tags: string[] = Array.from(
 </script>
 
 <style>
-  .filter-btn { @apply btn-base bg-card border text-[rgb(var(--fg))]; }
+  .filter-btn { @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200 bg-card border text-[rgb(var(--fg))]; }
   .filter-btn:hover { @apply -translate-y-0.5 shadow; background: rgb(var(--surf)); }
   .filter-btn.active { background: rgb(var(--pri)); color: rgb(var(--pri-fg)); border-color: transparent; }
 

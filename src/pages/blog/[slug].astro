@@ -25,7 +25,13 @@ const tags: string[] = entry.data.tags ?? [];
 const cover: string | undefined = entry.data.cover;
 ---
 
-<Base title={`${entry.data.title} — Blog`} description={entry.data.excerpt}>
+<Base
+  title={`${entry.data.title} | Blog LMSC`}
+  description={entry.data.excerpt}
+  image={entry.data.cover || "/og-default.jpg"}
+  canonicalPath={`/blog/${entry.slug}`}
+  type="article"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
   <section class="container py-10">

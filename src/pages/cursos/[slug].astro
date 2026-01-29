@@ -25,7 +25,12 @@ const { entry } = Astro.props as Props;
 const { Content } = await entry.render();
 ---
 
-<Base title={`${entry.data.title} — Curso`} description={entry.data.resumen}>
+<Base
+  title={`${entry.data.title} — Curso | LMSC`}
+  description={entry.data.resumen}
+  canonicalPath={`/cursos/${entry.slug}`}
+  type="article"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
   <section class="container py-10">

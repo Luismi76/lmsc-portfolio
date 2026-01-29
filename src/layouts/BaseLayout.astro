@@ -1,62 +1,142 @@
 ---
 const {
-  title = 'LMSC — Portfolio',
-  description = 'Docente y desarrollador. Proyectos reales, cursos y servicios.',
-  image = '/og-default.jpg'
+  title = "Luis Miguel Santana — Desarrollador Full Stack & Docente",
+  description = "Portfolio de Luis Miguel Santana. Desarrollador Full Stack especializado en TypeScript, React, Next.js y NestJS. Proyectos reales, cursos y servicios de desarrollo web.",
+  image = "/og-default.jpg",
+  canonicalPath,
+  noindex = false,
+  type = "website",
 } = Astro.props;
-const status = Astro.url.searchParams.get('contact');
-let msg = null;
 
-if (status === 'ok') {
-  msg = '¡Mensaje enviado! Te responderé lo antes posible.';
-} else if (status === 'incompleto') {
-  msg = 'Faltan campos en el formulario. Revísalo e inténtalo de nuevo.';
-} else if (status === 'error') {
-  msg = 'Hubo un problema al enviar tu mensaje. Vuelve a intentarlo en unos minutos.';
-}
-import '@/styles/globals.css';
+import "@/styles/globals.css";
+
+const siteUrl = "https://lmsc.es";
+const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.href;
+const ogImage = image.startsWith("http") ? image : `${siteUrl}${image}`;
 ---
-<html lang='es'>
-  <head>
-    <meta charset='utf-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1' />
-    <title>{title}</title>
-    <meta name='description' content={description} />
-    <meta property='og:title' content={title} />
-    <meta property='og:description' content={description} />
-    <meta property='og:image' content={image} />
-    <meta name='twitter:card' content='summary_large_image' />
-    <meta name='twitter:title' content={title} />
-    <meta name='twitter:description' content={description} />
-    <meta name='twitter:image' content={image} />
-      <script is:inline>
-    (function () {
-      try {
-        const stored = localStorage.getItem('theme'); // 'light' | 'dark' | null
-        const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-        const theme = stored ?? (prefersDark ? 'dark' : 'light');
-        const root = document.documentElement;
-        if (theme === 'dark') root.classList.add('dark'); else root.classList.remove('dark');
-        root.dataset.theme = theme;
-      } catch (e) {}
-    })();
-  </script>
 
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="LMSC" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "LMSC",
+      "url": siteUrl,
+      "author": {
+        "@type": "Person",
+        "name": "Luis Miguel Santana",
+        "url": siteUrl,
+        "jobTitle": "Desarrollador Full Stack",
+        "knowsAbout": ["TypeScript", "React", "Next.js", "NestJS", "Node.js", "Docker", "PostgreSQL"]
+      }
+    })} />
+
+    <!-- Theme Script - Previene flash -->
+    <script is:inline>
+      (function () {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia?.(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          const theme = stored ?? (prefersDark ? "dark" : "light");
+          const root = document.documentElement;
+          if (theme === "dark") root.classList.add("dark");
+          else root.classList.remove("dark");
+          root.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
-        {msg && (
-      <div class="w-full bg-green-50 text-green-900 border border-green-200 px-4 py-3">
-        <div class="max-w-5xl mx-auto flex items-start gap-3">
-          <strong class="mt-0.5">Contacto</strong>
-          <span class="flex-1">{msg}</span>
-          <a href="/" class="opacity-70 hover:opacity-100">✕</a>
-        </div>
+
+  <body class="flex flex-col min-h-screen">
+    <!-- Mensaje de estado (contacto) - RESPONSIVO -->
+    <!-- Mensaje de estado (contacto) - CLIENT SIDE -->
+    <div
+      id="toast-container"
+      class="hidden w-full bg-green-50 dark:bg-green-900/20 text-green-900 dark:text-green-100 border-b border-green-200 dark:border-green-800 px-4 py-3 sm:py-4"
+    >
+      <div
+        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3"
+      >
+        <strong class="text-sm sm:text-base font-semibold">Contacto</strong>
+        <span id="toast-msg" class="flex-1 text-sm sm:text-base"></span>
+        <button
+          onclick="document.getElementById('toast-container').classList.add('hidden')"
+          class="opacity-70 hover:opacity-100 transition-opacity ml-auto sm:ml-0 text-lg"
+          aria-label="Cerrar mensaje"
+        >
+          ✕
+        </button>
       </div>
-    )}
-    <slot name='nav' />
-    <main class='container py-10 md:py-16'>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get("contact");
+        const container = document.getElementById("toast-container");
+        const msgSpan = document.getElementById("toast-msg");
+
+        if (status && container && msgSpan) {
+          let msg = "";
+          if (status === "ok") {
+            msg = "¡Mensaje enviado! Te responderé lo antes posible.";
+          } else if (status === "incompleto") {
+            msg =
+              "Faltan campos en el formulario. Revísalo e inténtalo de nuevo.";
+            container.classList.replace("bg-green-50", "bg-yellow-50");
+            container.classList.replace("text-green-900", "text-yellow-900");
+          } else if (status === "error") {
+            msg = "Hubo un problema. Inténtalo de nuevo más tarde.";
+            container.classList.replace("bg-green-50", "bg-red-50");
+            container.classList.replace("text-green-900", "text-red-900");
+          }
+
+          if (msg) {
+            msgSpan.textContent = msg;
+            container.classList.remove("hidden");
+            // Clean URL
+            const url = new URL(window.location);
+            url.searchParams.delete("contact");
+            window.history.replaceState({}, "", url);
+          }
+        }
+      })();
+    </script>
+
+    <!-- Navegación -->
+    <slot name="nav" />
+
+    <!-- Contenido principal - Padding responsivo mejorado -->
+    <main class="flex-1 py-8 sm:py-12 md:py-16 lg:py-20">
       <slot />
     </main>
-    <slot name='footer' />
+
+    <!-- Footer -->
+    <slot name="footer" />
   </body>
 </html>

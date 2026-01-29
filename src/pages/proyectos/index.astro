@@ -1,237 +1,126 @@
 ---
-import Base from '@/layouts/BaseLayout.astro';
-import Navbar from '@/components/Navbar.astro';
-import Footer from '@/components/Footer.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "@/components/ProjectCard.astro"; // Consistency!
+import { getCollection, type CollectionEntry } from "astro:content";
 
-type Proyecto = CollectionEntry<'proyectos'>;
+type Proyecto = CollectionEntry<"proyectos">;
 
-/** Normaliza a string[] */
-const asStringArray = (v: unknown): string[] =>
-  Array.isArray(v) ? v.map(String) : [];
-
-const proyectos = (await getCollection('proyectos')) as Proyecto[];
+const proyectos = (await getCollection("proyectos")) as Proyecto[];
 
 // Orden: online primero, luego alfabético
 const ordenados = [...proyectos].sort((a, b) => {
-  const sa = a.data.status === 'online' ? 0 : 1;
-  const sb = b.data.status === 'online' ? 0 : 1;
+  const sa = a.data.status === "online" ? 0 : 1;
+  const sb = b.data.status === "online" ? 0 : 1;
   return sa - sb || a.data.title.localeCompare(b.data.title);
 });
 
-// Estados únicos (para la barra de filtros)
+// Estados únicos
 const estados = Array.from(
-  new Set(ordenados.map(p => String(p.data.status || '').trim()).filter(Boolean))
+  new Set(
+    ordenados.map((p) => String(p.data.status || "").trim()).filter(Boolean),
+  ),
 ).sort((a, b) => a.localeCompare(b));
 ---
 
-<Base title="Proyectos — LMSC">
+<Base
+  title="Proyectos — Luis Miguel Santana | LMSC"
+  description="Repositorio completo de proyectos de desarrollo web: apps SaaS, TPV, herramientas de gestión y plataformas educativas. TypeScript, React, Next.js, NestJS y Docker."
+  canonicalPath="/proyectos"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
-  <section class="container py-10 space-y-6">
-    <h1 class="h1">Proyectos</h1>
+  <section class="container py-12 space-y-8 min-h-screen">
+    <div class="border-l-4 border-black pl-6 py-2">
+      <h1
+        class="text-6xl font-black uppercase tracking-tighter loading-none mb-2"
+      >
+        Proyectos
+      </h1>
+      <p class="text-xl font-bold opacity-70">
+        Repositorio completo de trabajos.
+      </p>
+    </div>
 
-    <!-- Barra de filtros por estado -->
-    <div class="flex flex-wrap items-center gap-2">
-      <button class="filter-btn active" data-filter="__all">Todos</button>
-      {estados.map((st) => (
-        <button class="filter-btn" data-filter={st}>{st}</button>
-      ))}
+    <!-- Barra de filtros -->
+    <div
+      class="flex flex-wrap items-center gap-4 py-6 border-y-4 border-black dark:border-white"
+    >
+      <span class="font-bold uppercase mr-2">Filtrar por:</span>
+      <button class="filter-btn active" data-filter="__all">TODOS</button>
+      {
+        estados.map((st) => (
+          <button class="filter-btn uppercase" data-filter={st}>
+            {st}
+          </button>
+        ))
+      }
     </div>
 
     <!-- Grid de proyectos -->
-    <ul id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {ordenados.map((p) => {
-        const status = String(p.data.status || '').trim();
-        const techs = asStringArray(p.data.tech);
-        return (
-          <li
-            class="card p-6 flex flex-col gap-3 js-project"
-            data-status={status}
-          >
-            <h3 class="text-xl font-semibold">
-              <a href={'/proyectos/' + String(p.slug)} class="hover:underline">
-                {p.data.title}
-              </a>
-            </h3>
-
-            <p class="muted">{p.data.excerpt}</p>
-
-            <!-- Tech chips (auto-color) -->
-            <ul class="flex flex-wrap gap-2 mt-1">
-              {techs.slice(0, 4).map((t) => (
-                <li
-                  class="tech-chip"
-                  data-tech={t}
-                  title={t}
-                >
-                  {t}
-                </li>
-              ))}
-              {techs.length > 4 && (
-                <li class="tech-chip more" data-tech={"+" + (techs.length - 4)}>
-                  +{techs.length - 4}
-                </li>
-              )}
-            </ul>
-
-            <!-- Acciones -->
-            <div class="pt-2 flex gap-2 flex-wrap">
-              {p.data.demo && (
-                <a
-                  href={p.data.demo}
-                  class="btn-pri text-sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Demo
-                </a>
-              )}
-              {p.data.repo && (
-                <a
-                  href={p.data.repo}
-                  class="btn-ghost text-sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Código
-                </a>
-              )}
-              <a
-                href={'/proyectos/' + String(p.slug)}
-                class="btn-ghost text-sm"
-              >
-                Más info
-              </a>
+    <!-- Re-using ProjectCard logic but wrapped for filtering -->
+    <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        ordenados.map((p) => {
+          const status = String(p.data.status || "").trim();
+          return (
+            <div class="js-project h-[450px]" data-status={status}>
+              <ProjectCard project={p} />
             </div>
-
-            <!-- Estado -->
-            <div class="pt-1">
-              <span
-                class={
-                  "badge-state " +
-                  (status === 'online'
-                    ? "state-online"
-                    : "state-other")
-                }
-              >
-                {status}
-              </span>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+          );
+        })
+      }
+    </div>
   </section>
 
   <Fragment slot="footer"><Footer /></Fragment>
 </Base>
 
-<!-- Interacción: filtros + color de chips -->
 <script is:inline>
   (function () {
-    // ----- Filtros por estado -----
-    const btns = Array.from(document.querySelectorAll('.filter-btn'));
-    const cards = Array.from(document.querySelectorAll('.js-project'));
+    const btns = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = Array.from(document.querySelectorAll(".js-project"));
 
     function applyFilter(val) {
-      const all = (val === '__all');
-      cards.forEach(card => {
-        const st = (card.getAttribute('data-status') || '').trim();
+      const all = val === "__all";
+      cards.forEach((card) => {
+        const st = (card.getAttribute("data-status") || "").trim();
         const show = all || st === val;
-        card.style.display = show ? '' : 'none';
+        card.style.display = show ? "" : "none";
       });
     }
 
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        applyFilter(btn.getAttribute('data-filter'));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilter(btn.getAttribute("data-filter"));
       });
     });
-
-    // ----- Chips de tecnología con color automático -----
-    const chips = Array.from(document.querySelectorAll('.tech-chip'));
-
-    function hashHue(str) {
-      // hash simple -> 0..359
-      let h = 0;
-      for (let i = 0; i < str.length; i++) {
-        h = (h * 31 + str.charCodeAt(i)) >>> 0;
-      }
-      return h % 360;
-    }
-
-    function setChipColor(el, name) {
-      const hue = hashHue(name.toLowerCase());
-      // Ligeras diferencias de L en claro/oscuro para contraste
-      const isDark = document.documentElement.classList.contains('dark');
-      const bg = `hsl(${hue} 70% ${isDark ? 22 : 88}% / 1)`;
-      const fg = isDark ? 'white' : 'black';
-      el.style.backgroundColor = bg;
-      // Contraste mejorado: si es claro, texto oscuro; si es oscuro, texto claro
-      el.style.color = fg;
-      // Borde sutil según tema
-      el.style.borderColor = isDark ? 'hsl(0 0% 100% / .18)' : 'hsl(0 0% 0% / .12)';
-    }
-
-    function paintAllChips() {
-      chips.forEach(el => {
-        const name = el.getAttribute('data-tech') || '';
-        if (!name) return;
-        setChipColor(el, name);
-      });
-    }
-
-    // Pintar al cargar
-    paintAllChips();
-
-    // Volver a pintar al cambiar tema (por si cambias a claro/oscuro)
-    const obs = new MutationObserver(() => paintAllChips());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   })();
 </script>
 
 <style>
-  /* ===== Botones de filtro ===== */
   .filter-btn {
-    @apply btn-base bg-card border text-[rgb(var(--fg))];
+    @apply border-2 border-black dark:border-white px-4 py-2 font-bold transition-all bg-white text-black;
+    box-shadow: 4px 4px 0px 0px #000;
   }
-  .filter-btn:hover { @apply -translate-y-0.5 shadow; background: rgb(var(--surf)); }
+  .dark .filter-btn {
+    box-shadow: 4px 4px 0px 0px #fff;
+  }
+
+  .filter-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px #000;
+  }
+  .dark .filter-btn:hover {
+    box-shadow: 6px 6px 0px 0px #fff;
+  }
+
   .filter-btn.active {
-    background: rgb(var(--pri));
-    color: rgb(var(--pri-fg));
-    border-color: transparent;
-  }
-
-  /* ===== Chips de tecnología (auto-color) ===== */
-  .tech-chip {
-    @apply text-[11px] px-2 py-1 rounded-full border;
-    line-height: 1.2;
-    transition: transform .15s ease;
-  }
-  .tech-chip:hover { transform: translateY(-1px); }
-  .tech-chip.more {
-    background: rgb(var(--surf));
-    color: rgb(var(--fg) / 0.75);
-    border-color: rgb(var(--border) / 0.12);
-  }
-
-  /* ===== Badges de estado ===== */
-  .badge-state {
-    @apply text-[11px] px-2 py-0.5 rounded-full;
-  }
-  .state-online {
-    background: color-mix(in oklab, #22c55e 18%, transparent);
-    color: color-mix(in oklab, #22c55e 85%, white);
-  }
-  .dark .state-online {
-    background: color-mix(in oklab, #22c55e 18%, black);
-    color: #bbf7d0; /* green-200 */
-  }
-  .state-other {
-    background: rgb(var(--fg) / 0.06);
-    color: rgb(var(--fg) / 0.7);
+    @apply bg-primary text-white;
+    transform: translate(2px, 2px);
+    box-shadow: none;
   }
 </style>

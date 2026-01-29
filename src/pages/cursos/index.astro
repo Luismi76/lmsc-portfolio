@@ -7,7 +7,11 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 type Curso = CollectionEntry<'cursos'>;
 const cursos: Curso[] = await getCollection('cursos');
 ---
-<Base title="Cursos — LMSC">
+<Base
+  title="Cursos de Desarrollo Web y Programación | LMSC"
+  description="Cursos de desarrollo web, programación y sistemas. Formación práctica en TypeScript, React, bases de datos y herramientas de desarrollo moderno."
+  canonicalPath="/cursos"
+>
   <Fragment slot="nav"><Navbar /></Fragment>
 
   <section class="container py-10">
