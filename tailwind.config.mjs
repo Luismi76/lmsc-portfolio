@@ -10,6 +10,10 @@ export default {
         "2xl": "1400px",
       },
     },
+    fontFamily: {
+      sans: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    },
     extend: {
       colors: {
         border: "hsl(var(--border) / <alpha-value>)",

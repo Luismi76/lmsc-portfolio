@@ -9,7 +9,7 @@ const { project } = Astro.props;
 const { title, excerpt, tech, demo, status, image } = project.data;
 ---
 
-<article class="brutal-card h-full flex flex-col relative group bg-card">
+<article class="brutal-card h-full flex flex-col relative group bg-card cursor-pointer">
     <!-- Status Badge -->
     {
         status === "online" && (
@@ -31,11 +31,13 @@ const { title, excerpt, tech, demo, status, image } = project.data;
                     <img
                         src={image}
                         alt={title}
+                        loading="lazy"
+                        decoding="async"
                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
                     />
                 ) : (
-                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-4xl">
-                        ⚡
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-zinc-700 text-foreground">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>
                     </div>
                 )
             }

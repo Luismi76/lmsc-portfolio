@@ -5,7 +5,7 @@ import Footer from '@/components/Footer.astro';
 
 const servicios = [
   {
-    icon: '🌐',
+    icon: 'globe-alt',
     title: 'Desarrollo Web',
     description: 'Creación de sitios web y aplicaciones web modernas, rápidas y optimizadas para SEO.',
     features: [
@@ -18,7 +18,7 @@ const servicios = [
     precio: 'Desde 500€'
   },
   {
-    icon: '⚡',
+    icon: 'bolt',
     title: 'Aplicaciones Full-Stack',
     description: 'Desarrollo completo de aplicaciones con frontend, backend, base de datos y despliegue.',
     features: [
@@ -31,7 +31,7 @@ const servicios = [
     precio: 'Desde 1.500€'
   },
   {
-    icon: '🎓',
+    icon: 'academic-cap',
     title: 'Formación & Mentoring',
     description: 'Cursos personalizados y sesiones de mentoring para desarrolladores y equipos.',
     features: [
@@ -44,7 +44,7 @@ const servicios = [
     precio: 'Desde 50€/hora'
   },
   {
-    icon: '🔧',
+    icon: 'wrench-screwdriver',
     title: 'Mantenimiento & Soporte',
     description: 'Mantenimiento continuo, actualizaciones y soporte técnico para tu aplicación.',
     features: [
@@ -57,7 +57,7 @@ const servicios = [
     precio: 'Desde 300€/mes'
   },
   {
-    icon: '🎨',
+    icon: 'paint-brush',
     title: 'Consultoría Técnica',
     description: 'Asesoramiento en arquitectura, stack tecnológico y mejores prácticas de desarrollo.',
     features: [
@@ -70,7 +70,7 @@ const servicios = [
     precio: 'Desde 80€/hora'
   },
   {
-    icon: '🚀',
+    icon: 'rocket-launch',
     title: 'Automatización',
     description: 'Automatización de procesos y flujos de trabajo para aumentar la productividad.',
     features: [
@@ -83,6 +83,20 @@ const servicios = [
     precio: 'A consultar'
   }
 ];
+
+const iconSvgs: Record<string, string> = {
+  'globe-alt': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>',
+  'bolt': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>',
+  'academic-cap': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" /></svg>',
+  'wrench-screwdriver': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.049.58.025 1.193-.14 1.743" /></svg>',
+  'paint-brush': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" /></svg>',
+  'rocket-launch': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" /></svg>',
+  'code-bracket': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>',
+  'chat-bubble-left-right': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" /></svg>',
+  'cursor-arrow-rays': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672ZM12 2.25V4.5m5.834.166-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.591M6 10.5H3.75m4.007-4.243-1.59-1.591" /></svg>',
+  'shield-check': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>',
+  'device-phone-mobile': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>',
+};
 ---
 
 <Base
@@ -104,7 +118,7 @@ const servicios = [
   <section class="container grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
     {servicios.map((servicio) => (
       <article class="card p-6 space-y-4 hover:shadow-lg transition-shadow">
-        <div class="text-4xl" aria-hidden="true">{servicio.icon}</div>
+        <div class="text-primary" aria-hidden="true" set:html={iconSvgs[servicio.icon]} />
 
         <div>
           <h3 class="text-xl font-semibold mb-2">{servicio.title}</h3>
@@ -133,25 +147,25 @@ const servicios = [
 
     <div class="grid md:grid-cols-4 gap-6 mt-8">
       <div class="text-center space-y-3">
-        <div class="w-16 h-16 rounded-full bg-pri/20 flex items-center justify-center text-2xl mx-auto">1️⃣</div>
+        <div class="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center text-2xl font-black mx-auto border-2 border-black dark:border-white">1</div>
         <h3 class="font-semibold">Consulta inicial</h3>
         <p class="text-sm muted">Conversamos sobre tu proyecto, necesidades y objetivos.</p>
       </div>
 
       <div class="text-center space-y-3">
-        <div class="w-16 h-16 rounded-full bg-pri/20 flex items-center justify-center text-2xl mx-auto">2️⃣</div>
+        <div class="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center text-2xl font-black mx-auto border-2 border-black dark:border-white">2</div>
         <h3 class="font-semibold">Propuesta</h3>
         <p class="text-sm muted">Te envío una propuesta detallada con plazos y presupuesto.</p>
       </div>
 
       <div class="text-center space-y-3">
-        <div class="w-16 h-16 rounded-full bg-pri/20 flex items-center justify-center text-2xl mx-auto">3️⃣</div>
+        <div class="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center text-2xl font-black mx-auto border-2 border-black dark:border-white">3</div>
         <h3 class="font-semibold">Desarrollo</h3>
         <p class="text-sm muted">Trabajo en tu proyecto con actualizaciones constantes.</p>
       </div>
 
       <div class="text-center space-y-3">
-        <div class="w-16 h-16 rounded-full bg-pri/20 flex items-center justify-center text-2xl mx-auto">4️⃣</div>
+        <div class="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center text-2xl font-black mx-auto border-2 border-black dark:border-white">4</div>
         <h3 class="font-semibold">Entrega</h3>
         <p class="text-sm muted">Entrego el proyecto completo, documentado y listo para usar.</p>
       </div>
@@ -164,37 +178,37 @@ const servicios = [
 
     <div class="grid md:grid-cols-3 gap-6 mt-8">
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">⚡</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['bolt']} />
         <h3 class="font-semibold">Entrega rápida</h3>
         <p class="text-sm muted">Cumplo con los plazos acordados sin sacrificar calidad.</p>
       </div>
 
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">💎</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['code-bracket']} />
         <h3 class="font-semibold">Código limpio</h3>
         <p class="text-sm muted">Código bien estructurado, documentado y fácil de mantener.</p>
       </div>
 
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">🤝</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['chat-bubble-left-right']} />
         <h3 class="font-semibold">Comunicación clara</h3>
         <p class="text-sm muted">Actualizaciones constantes y respuesta rápida a tus dudas.</p>
       </div>
 
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">🎯</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['cursor-arrow-rays']} />
         <h3 class="font-semibold">Enfoque práctico</h3>
         <p class="text-sm muted">Soluciones que funcionan y resuelven problemas reales.</p>
       </div>
 
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">🔒</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['shield-check']} />
         <h3 class="font-semibold">Seguridad</h3>
         <p class="text-sm muted">Aplico las mejores prácticas de seguridad en cada proyecto.</p>
       </div>
 
       <div class="text-center space-y-2">
-        <div class="text-3xl mb-2" aria-hidden="true">📱</div>
+        <div class="flex justify-center mb-2 text-primary" aria-hidden="true" set:html={iconSvgs['device-phone-mobile']} />
         <h3 class="font-semibold">Responsive design</h3>
         <p class="text-sm muted">Todas las aplicaciones funcionan perfectamente en cualquier dispositivo.</p>
       </div>

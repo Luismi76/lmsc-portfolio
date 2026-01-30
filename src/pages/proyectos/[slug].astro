@@ -115,6 +115,8 @@ const { image } = entry.data;
             <img
               src={image}
               alt={entry.data.title}
+              loading="lazy"
+              decoding="async"
               class="w-full h-auto object-cover"
             />
           </div>
