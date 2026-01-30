@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lmsc.es/sitemap-index.xml
+Sitemap: https://lmsc.lmsc.es/sitemap-index.xml

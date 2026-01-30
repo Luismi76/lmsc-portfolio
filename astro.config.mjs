@@ -5,7 +5,7 @@ import node from '@astrojs/node';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
-  site: 'https://lmsc.es', // cámbialo si usas otro dominio
+  site: 'https://lmsc.lmsc.es',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [
