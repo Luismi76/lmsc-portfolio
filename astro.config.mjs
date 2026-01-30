@@ -1,12 +1,13 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel/serverless';
+import node from '@astrojs/node';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   site: 'https://lmsc.es', // cámbialo si usas otro dominio
-  adapter: vercel(),
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
   integrations: [
     tailwind({ applyBaseStyles: true }),
     sitemap(),
